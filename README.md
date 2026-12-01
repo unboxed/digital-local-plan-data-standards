@@ -26,7 +26,7 @@ The models support publishing data at any plan-making stage. When data is collec
 * Hold policy wording as sections, distinguishing binding wording from explanatory text, with visual aids attached to the section they illustrate.
 * Separate a policy's number in the plan, e.g. `H3`, from its unique reference.
 * Link policies to a chapter, the vision and the objectives they deliver, with aims sitting between the vision and objectives.
-* Record whether a policy is restrictive or permissive, and its status: draft, active or superseded.
+* Record whether a policy is restrictive or permissive, strategic or non-strategic, and its status: draft, active or superseded.
 * Link policies to related policies upstream, such as the NPPF or a spatial development strategy, and downstream, such as a supplementary plan. A policy may relate to a national requirement or a local priority, or to neither.
 * Give metrics a defined list of types, such as housing target or urban greening factor.
 * Record the plan-making stage on a policy with `plan-event`, using planning.data's fact history to track changes. A separate versions dataset, and plan-level snapshots for exchange between tools, are set out as options.
