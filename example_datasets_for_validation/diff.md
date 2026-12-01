@@ -3,7 +3,7 @@ title: Suggested changes to planning.data datasets
 status: Alpha Co-design Draft
 ---
 
-This page shows the suggested changes from `policy_data_model.md` and `evidence_data_model.md` as diffs against the current [planning.data specification](https://github.com/digital-land/specification). Fields are listed alphabetically, as in the specification.
+This page shows the suggested changes from `development_policy.md`, `evidence_document.md`, `evidence_dataset.md` and `examination.md` as diffs against the current [planning.data specification](https://github.com/digital-land/specification). Fields are listed alphabetically, as in the specification.
 
 Lines marked `+` are added and lines marked `-` are removed. New datasets are shown in full.
 
@@ -11,24 +11,157 @@ Lines marked `+` are added and lines marked `-` are removed. New datasets are sh
 
 | Dataset | Change |
 | :--- | :--- |
-| `development-policy` | Fields added; `reference` changes meaning |
-| `development-policy-section` | New |
-| `development-policy-area` | Fields added |
-| `development-policy-metric` | No change |
-| `development-metric` | Field added |
+| `development-plan-document` | Field added |
 | `chapter` | New |
 | `vision` | New |
-| `development-plan-document` | No change |
+| `aim` | New |
+| `objective` | New |
+| `development-policy` | Fields added; `reference` changes meaning |
+| `development-policy-section` | New |
+| `development-policy-visual-aid` | New |
+| `development-policy-area` | Field added |
+| `development-policy-metric` | No change |
+| `development-metric` | Field and entries added |
 | `development-plan-document-type` | Entries added and moved out |
 | `development-policy-type` | New codelist |
-| `development-policy-area-type` | New codelist |
+| `development-policy-status` | New codelist |
+| `related-policy` | New codelist, replaces `requirement` |
+| `related-policy-type` | New codelist |
 | `evidence-document` | New, based on `document` |
-| `evidence-document-area` | New |
+| `evidence-appendix` | New |
+| `consultant` | New |
 | `evidence-document-type` | New codelist, entries moved in |
-| `evidence-document-role` | New codelist |
+| `consultant-type` | New codelist |
 | `replacement-reason` | New codelist |
-| `requirement` | New codelist |
+| `evidence-dataset` | New |
+| `evidence-dataset-area` | New, replaces `evidence-document-area` |
+| `evidence-dataset-type` | New codelist |
+| `examination` | New |
+| `hearing-session` | New |
+| `miq` | New |
+| `hearing-statement` | New |
+| `modification` | New |
+| `author-type` | New codelist |
 | `development-policy-version` | Optional, new |
+
+No longer proposed: `evidence-document-area` (now `evidence-dataset-area`), `evidence-document-role` (replaced by `evidence-appendix`), `requirement` (now `related-policy`), `development-policy-area-type`.
+
+## Plan
+
+### `development-plan-document`
+```diff
+  dataset: development-plan-document
+  fields:
+    - description
+    - development-plan
+    - document-types
+    - document-url
+    - documentation-url
+    - end-date
+    - entity
+    - entry-date
+    - name
+    - notes
+    - organisation
+    - prefix
+    - reference
++   - spatial-strategy
+    - start-date
+```
+
+### `chapter`
+
+```diff
++ dataset: chapter
++ fields:
++   - chapter-number
++   - development-plan
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - order
++   - organisation
++   - prefix
++   - reference
++   - start-date
+```
+
+### `vision`
+
+```diff
++ dataset: vision
++ fields:
++   - development-plan
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - organisation
++   - prefix
++   - reference
++   - start-date
++   - text
+```
+
+### `aim`
+
+```diff
++ dataset: aim
++ fields:
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - order
++   - organisation
++   - prefix
++   - reference
++   - start-date
++   - text
++   - vision
+```
+
+### `objective`
+
+```diff
++ dataset: objective
++ fields:
++   - aim
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - order
++   - organisation
++   - prefix
++   - reference
++   - start-date
++   - text
+```
+
+### `development-plan-document-type`
+
+No field changes. Entries:
+
+```diff
+  entries:
+-   - strategic-flood-risk-assessment
+-   - strategic-housing-market-assessment
+-   - viability-assessment
+-   - sustainability-appraisal
+-   - financial-viability-study
+-   - sustainability-apprasial
++   - neighbourhood-plan
++   - minerals-and-waste-plan
++   - supplementary-plan
+```
+
+The removed entries move to `evidence-document-type`.
 
 ## Policy
 
@@ -43,18 +176,25 @@ Lines marked `+` are added and lines marked `-` are removed. New datasets are sh
     - description
     - development-plan-document
     - development-policy-categories
++   - development-policy-status
 +   - development-policy-type
++   - downstream-policies
     - end-date
     - entity
     - entry-date
     - name
     - notes
++   - objectives
     - organisation
 +   - plan-event
 +   - policy-number
     - prefix
     - reference
++   - site-allocations
     - start-date
++   - strategic
++   - upstream-policies
++   - vision
 ```
 
 ### `development-policy-section`
@@ -67,6 +207,7 @@ Lines marked `+` are added and lines marked `-` are removed. New datasets are sh
 +   - entity
 +   - entry-date
 +   - label
++   - name
 +   - notes
 +   - order
 +   - organisation
@@ -77,14 +218,31 @@ Lines marked `+` are added and lines marked `-` are removed. New datasets are sh
 +   - text
 ```
 
+### `development-policy-visual-aid`
+
+```diff
++ dataset: development-policy-visual-aid
++ fields:
++   - development-policy-section
++   - document-url
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - organisation
++   - prefix
++   - reference
++   - start-date
++   - visual-aid-type
+```
+
 ### `development-policy-area`
 
 ```diff
   dataset: development-policy-area
   fields:
-+   - development-plan-document
     - development-policies
-+   - development-policy-area-type
     - document-url
     - documentation-url
     - end-date
@@ -117,59 +275,17 @@ Lines marked `+` are added and lines marked `-` are removed. New datasets are sh
     - start-date
 ```
 
-### `chapter`
-
-```diff
-+ dataset: chapter
-+ fields:
-+   - chapter-number
-+   - development-plan-document
-+   - end-date
-+   - entity
-+   - entry-date
-+   - name
-+   - notes
-+   - order
-+   - organisation
-+   - prefix
-+   - reference
-+   - start-date
-```
-
-### `vision`
-
-```diff
-+ dataset: vision
-+ fields:
-+   - development-plan-document
-+   - end-date
-+   - entity
-+   - entry-date
-+   - name
-+   - notes
-+   - organisation
-+   - prefix
-+   - reference
-+   - start-date
-+   - text
-```
-
-### `development-plan-document-type`
-
-No field changes. Entries:
+Entries:
 
 ```diff
   entries:
--   - strategic-flood-risk-assessment
--   - strategic-housing-market-assessment
--   - viability-assessment
--   - sustainability-appraisal
--   - financial-viability-study
--   - sustainability-apprasial
-+   - neighbourhood-plan
++   - housing-target
++   - affordable-housing-percentage
++   - commercial-floorspace
++   - play-space
++   - amenity-space
++   - urban-greening-factor
 ```
-
-The removed entries move to `evidence-document-type`.
 
 ### `development-policy-type`
 
@@ -187,12 +303,12 @@ The removed entries move to `evidence-document-type`.
 +   - start-date
 ```
 
-Entries: `strategic`, `non-strategic`.
+Entries: `restrictive`, `permissive`.
 
-### `development-policy-area-type`
+### `development-policy-status`
 
 ```diff
-+ dataset: development-policy-area-type
++ dataset: development-policy-status
 + fields:
 +   - description
 +   - end-date
@@ -205,7 +321,43 @@ Entries: `strategic`, `non-strategic`.
 +   - start-date
 ```
 
-Entries to be confirmed in co-design.
+Entries: `draft`, `active`, `superseded`.
+
+### `related-policy`
+
+```diff
++ dataset: related-policy
++ fields:
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - prefix
++   - reference
++   - related-policy-type
++   - start-date
+```
+
+Entries to be confirmed in co-design, e.g. `nppf-paragraph-160`, `flood-water-management-act-2010`.
+
+### `related-policy-type`
+
+```diff
++ dataset: related-policy-type
++ fields:
++   - description
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - prefix
++   - reference
++   - start-date
+```
+
+Entries: `national-requirement`, `local-priority`.
 
 ## Evidence
 
@@ -216,16 +368,17 @@ Based on the existing `document` dataset, shown as a diff against it.
 ```diff
   dataset: evidence-document
   fields:
-+   - baseline-data
 +   - commenced-date
++   - commissioned-date
++   - consultants
     - description
 +   - development-policies
+-   - document-types
     - document-url
     - end-date
     - entity
     - entry-date
-+   - evidence-document-role
--   - document-types
++   - evidence-datasets
 +   - evidence-document-types
 +   - finalised-date
     - name
@@ -235,26 +388,40 @@ Based on the existing `document` dataset, shown as a diff against it.
     - reference
 +   - replacement-reason
 +   - replaces
-+   - requirements
     - start-date
++   - statutory
 +   - supplements
-+   - version-label
 ```
 
-### `evidence-document-area`
+### `evidence-appendix`
 
 ```diff
-+ dataset: evidence-document-area
++ dataset: evidence-appendix
 + fields:
++   - document-url
 +   - end-date
 +   - entity
 +   - entry-date
 +   - evidence-document
-+   - geometry
 +   - name
 +   - notes
 +   - organisation
-+   - point
++   - prefix
++   - reference
++   - start-date
+```
+
+### `consultant`
+
+```diff
++ dataset: consultant
++ fields:
++   - consultant-type
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
 +   - prefix
 +   - reference
 +   - start-date
@@ -290,10 +457,10 @@ Entries, moved from `development-plan-document-type`:
 
 `financial-viability-study` and `sustainability-apprasial` keep their `end-date`.
 
-### `evidence-document-role`
+### `consultant-type`
 
 ```diff
-+ dataset: evidence-document-role
++ dataset: consultant-type
 + fields:
 +   - description
 +   - end-date
@@ -306,14 +473,13 @@ Entries, moved from `development-plan-document-type`:
 +   - start-date
 ```
 
-Entries: `evidence`, `supporting`.
+Entries to be confirmed, e.g. `viability`, `heritage`, `ecology`.
 
 ### `replacement-reason`
 
 ```diff
 + dataset: replacement-reason
 + fields:
-+   - description
 +   - end-date
 +   - entity
 +   - entry-date
@@ -326,10 +492,59 @@ Entries: `evidence`, `supporting`.
 
 Entries: `scheduled-update`, `examination-request`, `national-change`, `consultation-response`, `correction`, `monitoring-cycle`.
 
-### `requirement`
+### `evidence-dataset`
 
 ```diff
-+ dataset: requirement
++ dataset: evidence-dataset
++ fields:
++   - commenced-date
++   - conclusions
++   - description
++   - development-policies
++   - development-policy-categories
++   - end-date
++   - entity
++   - entry-date
++   - evidence-dataset-type
++   - finalised-date
++   - methodology
++   - name
++   - notes
++   - organisation
++   - prefix
++   - raw-data-url
++   - reference
++   - replacement-reason
++   - replaces
++   - source-url
++   - start-date
++   - supplements
++   - valid-until
+```
+
+### `evidence-dataset-area`
+
+```diff
++ dataset: evidence-dataset-area
++ fields:
++   - end-date
++   - entity
++   - entry-date
++   - evidence-dataset
++   - geometry
++   - name
++   - notes
++   - organisation
++   - point
++   - prefix
++   - reference
++   - start-date
+```
+
+### `evidence-dataset-type`
+
+```diff
++ dataset: evidence-dataset-type
 + fields:
 +   - description
 +   - end-date
@@ -342,7 +557,128 @@ Entries: `scheduled-update`, `examination-request`, `national-change`, `consulta
 +   - start-date
 ```
 
-Entries to be confirmed in co-design, e.g. `nppf-paragraph-160`, `flood-water-management-act-2010`.
+Entries: `internal`, `third-party`, `national`.
+
+## Examination
+
+### `examination`
+
+```diff
++ dataset: examination
++ fields:
++   - development-plan-document
++   - end-date
++   - entity
++   - entry-date
++   - inspectors
++   - name
++   - notes
++   - organisation
++   - prefix
++   - programme-officer
++   - reference
++   - report-issued-on
++   - start-date
++   - status
++   - submitted-on
+```
+
+### `hearing-session`
+
+```diff
++ dataset: hearing-session
++ fields:
++   - attendees
++   - date
++   - end-date
++   - entity
++   - entry-date
++   - examination
++   - miqs-discussed
++   - name
++   - notes
++   - organisation
++   - prefix
++   - reference
++   - start-date
+```
+
+### `miq`
+
+```diff
++ dataset: miq
++ fields:
++   - development-policies
++   - end-date
++   - entity
++   - entry-date
++   - examination
++   - name
++   - notes
++   - organisation
++   - prefix
++   - raised-by
++   - reference
++   - start-date
+```
+
+### `hearing-statement`
+
+```diff
++ dataset: hearing-statement
++ fields:
++   - author
++   - author-type
++   - document-url
++   - end-date
++   - entity
++   - entry-date
++   - miqs
++   - name
++   - notes
++   - organisation
++   - prefix
++   - reference
++   - start-date
+```
+
+### `modification`
+
+```diff
++ dataset: modification
++ fields:
++   - development-policy-sections
++   - end-date
++   - entity
++   - entry-date
++   - examination
++   - hearing-session
++   - hearing-statements
++   - name
++   - notes
++   - organisation
++   - prefix
++   - recommended-by
++   - reference
++   - start-date
+```
+
+### `author-type`
+
+```diff
++ dataset: author-type
++ fields:
++   - end-date
++   - entity
++   - entry-date
++   - name
++   - notes
++   - prefix
++   - reference
++   - start-date
+```
+
+Entries: `lpa`, `other-stakeholder`.
 
 ## Option: policy versions
 
@@ -358,6 +694,7 @@ Only if `development-policy-version` is adopted (see `development_policy_version
 +   - entity
 +   - entry-date
 +   - evidence-documents
++   - name
 +   - notes
 +   - organisation
 +   - plan-event
@@ -378,18 +715,24 @@ Only if `development-policy-version` is adopted (see `development_policy_version
     - description
     - development-plan-document
     - development-policy-categories
+    - development-policy-status
     - development-policy-type
+    - downstream-policies
     - end-date
     - entity
     - entry-date
     - name
     - notes
+    - objectives
     - organisation
 -   - plan-event
     - policy-number
     - prefix
     - reference
+    - site-allocations
     - start-date
+    - upstream-policies
+    - vision
 ```
 
 ```diff
