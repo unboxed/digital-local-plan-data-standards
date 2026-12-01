@@ -3,9 +3,9 @@ title: Local plan evidence data model
 status: Alpha Co-design Draft
 ---
 
-This page suggests how the evidence that supports a local plan might be recorded on planning.data. Changes to each dataset will be shown as diffs separately.
+This page suggests how the evidence documents that support a local plan might be recorded on planning.data. Changes to each dataset are shown as diffs in `diff.md`.
 
-Documents that make up the plan itself, such as the local plan, stay in `development-plan-document` (see `policy_data_model.md`).
+Documents that make up the plan itself, such as the local plan, stay in `development-plan-document` (see `development_policy.md`). The datasets that evidence documents draw on are set out in `evidence_dataset.md`.
 
 ## Entity relationships
 
@@ -16,22 +16,24 @@ config:
 ---
 erDiagram
     direction LR
-    evidence-document }o--o{ development-policy : "supports"
+    evidence-document }o--o{ development-policy : "informs"
+    evidence-document }o--o{ evidence-dataset : "draws on"
     evidence-document }o--o| evidence-document : "replaces"
     evidence-document }o--o{ evidence-document : "supplements"
-    evidence-document-area }o--|| evidence-document : "part of"
+    evidence-appendix }o--|| evidence-document : "part of"
+    evidence-document }o..o{ consultant : "prepared by"
 ```
 
-Codelists are listed separately below.
+Dotted lines are relationships that may not always apply. Codelists are listed separately below.
 
 | Dataset | Typology | Status |
 | :--- | :--- | :--- |
 | `evidence-document` | document | Proposed, based on the existing `document` dataset |
-| `evidence-document-area` | geography | Proposed |
+| `evidence-appendix` | document | Proposed |
+| `consultant` | organisation | Proposed |
 | `evidence-document-type` | category | Proposed, with entries moved from `development-plan-document-type` |
-| `evidence-document-role` | category | Proposed |
+| `consultant-type` | category | Proposed |
 | `replacement-reason` | category | Proposed |
-| `requirement` | category | Proposed |
 
 ## Common fields
 
@@ -60,46 +62,60 @@ An evidence document produced or procured to support policies in a plan, such as
 | :--- | :--- | :--- | :--- |
 | `description` | string | | |
 | `evidence-document-types` | string (list) | | From `evidence-document-type`. |
-| `evidence-document-role` | string (CURIE) | | e.g. `evidence`. |
 | `document-url` | url | | Link to the document. |
 | `organisations` | string (list) | yes | Organisations the document belongs to. |
-| `development-policies` | string (list) | | Policies the document was produced to support. A document can support many policies, so the link lives here rather than on the policy. |
-| `requirements` | string (list) | | Legislation, NPPF paragraphs or local benchmarks the document addresses. |
-| `baseline-data` | string | | Baseline formula or other information. To be defined. |
+| `statutory` | boolean | | Whether the document is a statutory requirement. |
+| `development-policies` | string (list) | | Policies the document informs. A document can inform many policies, including policies in more than one plan, so the link lives here rather than on the policy. |
+| `evidence-datasets` | string (list) | | Datasets the document draws on. See `evidence_dataset.md`. |
+| `consultants` | string (list) | | Consultants who prepared the document. Blank if prepared in-house. |
+| `commissioned-date` | datetime | | When the document was commissioned, if relevant. |
 | `commenced-date` | datetime | | When work on the document began. |
 | `finalised-date` | datetime | | When the document was signed off. |
 | `replaces` | string (CURIE) | | The `evidence-document` this edition replaces in full. Blank for a first edition. |
-| `supplements` | string (list) | | Evidence documents this one adds to without replacing, e.g. an addendum, or a Level 2 SFRA alongside a Level 1. |
 | `replacement-reason` | string (CURIE) | | Why this edition was produced. Only used with `replaces`. |
-| `version-label` | string | | The publisher's own label, e.g. "v1.2". For display only; order comes from `replaces`. |
+| `supplements` | string (list) | | Evidence documents this one adds to without replacing, e.g. an addendum, or a Level 2 SFRA alongside a Level 1. |
 
-### `evidence-document-area`
+### `evidence-appendix`
 
-Spatial data produced as part of an evidence document, such as bird flight paths, water studies or cave locations. Some is used only within the evidence; some goes on to inform `development-policy-area`. Fields to be confirmed.
+**New.** A supporting document or appendix that belongs to an evidence document.
 
 | Field | Type | Required | Notes |
 | :--- | :--- | :--- | :--- |
-| `evidence-document` | string (CURIE) | yes | The evidence document the area comes from. |
-| `geometry` | multipolygon | | Extent of the area. |
-| `point` | point | | For data recorded as points. |
+| `evidence-document` | string (CURIE) | yes | The evidence document the appendix belongs to. |
+| `document-url` | url | | Link to the appendix. |
 | `organisation` | string (CURIE) | yes | |
+
+### `consultant`
+
+**New.** A firm that prepares evidence. `name` is the firm's name.
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `consultant-type` | string (CURIE) | | e.g. `viability`, `heritage`, `ecology`. |
 
 ## Codelists
 
 | Codelist | Purpose | Extra fields | Entries |
 | :--- | :--- | :--- | :--- |
 | `evidence-document-type` | Types of evidence document | `description` | Proposed, moved from `development-plan-document-type`: `strategic-flood-risk-assessment`, `strategic-housing-market-assessment`, `viability-assessment`, `sustainability-appraisal`. |
-| `evidence-document-role` | The role a document plays | `description` | Proposed: `evidence` (justifies policy content, e.g. a viability study), `supporting` (accompanies the plan without justifying policy, e.g. a consultation statement). |
-| `replacement-reason` | Why a new edition was produced | | Proposed: `scheduled-update`, `examination-request`, `national-change`, `consultation-response`, `correction`, `monitoring-cycle`. |
-| `requirement` | Legislation and national policy evidence can address | | Proposed, e.g. `nppf-paragraph-160`, `flood-water-management-act-2010`. |
+| `consultant-type` | Kinds of consultant | `description` | Proposed, e.g. `viability`, `heritage`, `ecology`. |
+| `replacement-reason` | Why a new edition was produced | | Proposed: `scheduled-update`, `examination-request`, `national-change`, `consultation-response`, `correction`, `monitoring-cycle`. Shared with `evidence-dataset`. |
+
+## Notes
+
+- **Replaces:** a new edition of the same evidence, e.g. a 2024 SFRA replacing the 2019 one.
+- **Supplements:** adds to a document without replacing it, e.g. an addendum, or a Level 2 SFRA alongside a Level 1.
+- Evidence can relate to policies across more than one plan.
+- Evidence can be prepared in-house, by one or more consultants, or a mix.
+- Policies relate to national requirements and local priorities directly, through `upstream-policies` (see `development_policy.md`), rather than through evidence.
 
 ## Tracking editions
 
 Each edition of an evidence document is its own `evidence-document` record, with its own reference, URL and dates. Editions are linked through `replaces` (full replacement) and `supplements` (additions that do not replace).
 
-This differs from policies. A policy keeps one reference through plan-making, and its changes are tracked in fact history (see `policy_data_model.md`). An evidence edition is a distinct publication, so it gets a distinct record.
+This differs from policies. A policy keeps one reference through plan-making, and its changes are tracked in fact history (see `development_policy.md`). An evidence edition is a distinct publication, so it gets a distinct record.
 
-An older edition is not invalid once replaced. It may still be the evidence an adopted plan was examined against. Currency is shown by `end-date` and the `replaces` chain, not by marking records as superseded. "Superseded" is reserved for its statutory meaning for development plan policies.
+An older edition is not invalid once replaced. It may still be the evidence an adopted plan was examined against. Validity is shown by `end-date` and the `replaces` chain, not by marking records as superseded.
 
 ### Limitation
 
@@ -117,18 +133,18 @@ If the optional `development-policy-version` dataset were adopted, each version 
   "name": "Strategic Flood Risk Assessment Level 1",
   "description": "Evidence base mapping spatial flood risk zones within the district boundary.",
   "evidence-document-types": ["strategic-flood-risk-assessment"],
-  "evidence-document-role": "evidence",
   "document-url": "https://tottenham.gov.uk",
   "organisations": ["local-authority-eng:TOT"],
+  "statutory": true,
   "development-policies": ["policy-tot-2026-cc1", "policy-tot-2026-inf4"],
-  "requirements": ["nppf-paragraph-160", "flood-water-management-act-2010"],
-  "baseline-data": "",
+  "evidence-datasets": ["dataset-tot-2026-flood-zones"],
+  "consultants": ["consultant-example-flood-engineering"],
+  "commissioned-date": "2025-02-03T09:00:00Z",
   "commenced-date": "2025-04-12T09:00:00Z",
   "finalised-date": "2026-02-10T16:30:00Z",
   "replaces": "evidence-document:doc-lp-2021-flood-01",
-  "supplements": [],
   "replacement-reason": "replacement-reason:scheduled-update",
-  "version-label": "v1.2",
+  "supplements": [],
   "notes": "Updated following Environment Agency consultation reviews.",
   "entry-date": "2026-10-11T14:00:00Z",
   "start-date": "2026-10-11T00:00:00Z",
@@ -138,10 +154,8 @@ If the optional `development-policy-version` dataset were adopted, each version 
 
 ## Questions for co-design
 
-- **Scope:** the proposed datasets cover procured evidence. Are datasets needed for public evidence sources, or for evidence that is not a document at all?
-- **Existing `document` dataset:** should evidence be a new `evidence-document` dataset, or an extension of the existing `document` dataset?
+- **Scope and scale:** an SEA can run to 800+ pages with hundreds of appendices. Which evidence is worth structuring, and at what level of detail? "Just because we can doesn't mean we should".
+- **Dates:** These are intended to gather MI data over time in order to track efficiency of evidence gathering and will be automatically populated in a plan-making service. Do you see a use for these as part of national data collection?
 - **Linking to policies:** if `development-policy-version` were adopted, should `development-policies` point to a policy version or the policy as a whole?
-- **Requirements:** what legislation, national policy and other requirements should evidence be able to show it addresses?
+- **Consultants:** should consultants be published nationally, or held only in plan-making tools?
 - **Editions:** what values should `replacement-reason` hold?
-- **Document areas:** should these hold both polygons and points? Where evidence goes on to inform a policy area, should the two be linked?
-- **Baseline data:** what should `baseline-data` capture?
