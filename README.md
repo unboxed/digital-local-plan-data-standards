@@ -23,19 +23,22 @@ The models support publishing data at any plan-making stage. When data is collec
 
 ## Key suggestions so far
 
-* Hold policy wording as sections, distinguishing binding wording from explanatory text.
+* Hold policy wording as sections, distinguishing binding wording from explanatory text, with visual aids attached to the section they illustrate.
 * Separate a policy's number in the plan, e.g. `H3`, from its unique reference.
-* Link policies to a chapter and type, and record the vision at plan level.
-* Record the plan-making stage on a policy with `plan-event`, using planning.data's fact history to track changes. A separate versions dataset is set out as an option.
-* Extend policy areas with the plan they belong to and the stage.
-* Hold evidence in its own `evidence-document` dataset, linked to the policies it supports, with editions linked through `replaces` and `supplements`.
-* Link evidence to the legislation and national policy it addresses.
+* Link policies to a chapter, the vision and the objectives they deliver, with aims sitting between the vision and objectives.
+* Record whether a policy is restrictive or permissive, strategic or non-strategic, and its status: draft, active or superseded.
+* Link policies to related policies upstream, such as the NPPF or a spatial development strategy, and downstream, such as a supplementary plan. A policy may relate to a national requirement or a local priority, or to neither.
+* Give metrics a defined list of types, such as housing target or urban greening factor.
+* Record the plan-making stage on a policy with `plan-event`, using planning.data's fact history to track changes. A separate versions dataset, and plan-level snapshots for exchange between tools, are set out as options.
+* Hold evidence documents and evidence datasets separately. Documents draw on datasets, and both link to the policies they inform.
+* Link evidence editions through `replaces` and `supplements`.
+* Hold spatial evidence with datasets rather than documents.
+* Record examinations, hearing sessions, MIQs, hearing statements and modifications, with modifications pointing to the policy sections they amend.
 
 ## Contents
 
-* `policy_data_model.md` – policies and related datasets
-* `evidence_data_model.md` – evidence documents
-* `development_policy_version.md` – option for policy versions
-* `proposed_changes_diff.md` – all changes as diffs against the planning.data specification
-
-Examination datasets to be added.
+* `example_datasets_for_validation/policy/development_policy.md` – policies and related datasets
+* `example_datasets_for_validation/policy/development_policy_version.md` – options for policy versions and plan-level snapshots
+* `example_datasets_for_validation/evidence/evidence_document.md` – evidence documents
+* `example_datasets_for_validation/evidence/evidence_dataset.md` – evidence datasets
+* `example_datasets_for_validation/diff.md` – all changes as diffs against the planning.data specification

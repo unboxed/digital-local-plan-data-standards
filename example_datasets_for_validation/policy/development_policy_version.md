@@ -7,7 +7,7 @@ typology: policy
 
 This is an **option for co-design**. It is a proposed dataset that does not currently exist in draft or published form.
 
-The draft structured policy (see `policy_data_model.md`) tracks changes through plan-making using planning.data's fact history plus a `plan-event` field on the policy. This dataset would be added only if a national need to navigate and compare policies between stages emerged.
+The draft structured policy (see `development_policy.md`) tracks changes through plan-making using planning.data's fact history plus a `plan-event` field on the policy. This dataset would be added only if a national need to navigate and compare policies between stages emerged.
 
 ## Why it might be needed
 
@@ -90,6 +90,21 @@ Plan-making tools could exchange the same information as JSON, defined by a JSON
 
 Both approaches rely on policy and section references staying stable.
 
+## Option: plan-level snapshots
+
+Plan-making tools could go further and snapshot the whole plan at each gateway or publication point:
+
+- a `plan-version` for each stage, e.g. Gateway 2, Gateway 3 or submission
+- a policy version for every policy in that plan version
+- an evidence version for every piece of evidence in that plan version
+- links between them held at version level, e.g. which evidence version informed which policy version
+
+The stable `development-policy` would then hold little more than its reference, with its content and relationships on each version. This would let a tool show the plan exactly as it stood at any stage. It would need a rule that a policy version only links to evidence versions in the same plan version.
+
+Other content, such as policy sections, vision, aims, objectives, site allocations and consultation summaries, would follow the same pattern.
+
+This is an option for exchange between tools, not a proposed planning.data dataset.
+
 ## Scope for co-design
 
 * Is there a national need to compare policies between stages?
@@ -123,7 +138,7 @@ H3 at Regulation 19, as a tool might exchange it. Snapshot metadata sits at the 
     "description": "Sets the proportion of affordable housing required on residential developments.",
     "development-plan-document": "doc-lp-2026-local-plan-01",
     "chapter": "chapter-tot-2026-housing",
-    "development-policy-type": "strategic",
+    "development-policy-type": "restrictive",
     "development-policy-categories": ["affordable-housing"]
   },
   "sections": [
